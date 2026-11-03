@@ -165,6 +165,7 @@ CONCUR ’26, CSL ’26, MFPS ’26, LICS ’26, FoSSaCS ’25, ICALP ’25, ICT
 
 - <a lang="ja" href="https://kensakayori.github.io/blog/posts/2026-09-22.html">我々の分野の国際会議紹介</a>
 - <a lang="ja" href="https://www.nippyo.co.jp/shop/book/9604.html">圏論の歩き方 改訂版</a>
+- <a lang="ja" href="https://yuki-imamura.gitlab.io/event/cscat2027">CSCAT 2027
 
 </section>
 </div>
