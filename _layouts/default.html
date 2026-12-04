@@ -23,9 +23,10 @@
     <meta property="og:image" content="{{ '/images/paris-sitting.jpg' | absolute_url }}">
     <meta property="og:image:alt" content="Mayuko Kori sitting in a park in Paris">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#faf9f6">
+    <meta name="theme-color" content="#ffffff">
     <link rel="preload" href="{{ '/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    {% if page.palette_preview %}{% include palette-preview.html %}{% endif %}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

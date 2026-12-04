@@ -16,11 +16,12 @@
 
 :root {
   color-scheme: light;
-  --paper: #faf9f6;
-  --ink: #252d29;
-  --muted: #59645d;
-  --accent: #32634f;
-  --rule: #dce0d8;
+  --paper: #ffffff;
+  --ink: #252c34;
+  --muted: #556270;
+  --accent: #006699;
+  --link-underline: color-mix(in srgb, var(--accent) 78%, var(--paper));
+  --rule: #d8dfe6;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", sans-serif;
   --heading: "IBM Plex Sans", var(--sans);
 }
@@ -82,7 +83,7 @@ h2 { margin-bottom: 1.5rem; font-size: 1.9rem; font-weight: 600; letter-spacing:
 .publication-year ul { margin: 0; padding: 0; list-style: none; }
 .publication-year li { padding-block: 1.15rem 1.35rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: 0.9rem; line-height: 1.7; }
 .publication-year li > strong:first-child { color: var(--ink); font-size: 1.06rem; font-weight: 600; line-height: 1.5; }
-.publication-year li a { text-decoration-color: #a2b7a9; }
+.publication-year li a { text-decoration-color: var(--link-underline); }
 .publication-year li a:hover { text-decoration-color: currentColor; }
 
 .cv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.75rem 4rem; padding-block: 3rem; border-top: 1px solid var(--rule); }
@@ -92,7 +93,7 @@ h2 { margin-bottom: 1.5rem; font-size: 1.9rem; font-weight: 600; letter-spacing:
 .cv-section p, .cv-section li { font-size: 0.94rem; }
 .cv-section ul { margin: 0; padding-left: 1.1rem; }
 .cv-section li { margin-bottom: 1rem; padding-left: 0.25rem; }
-.cv-section li::marker { color: var(--accent); }
+.cv-section[aria-labelledby="misc"] li::marker { color: var(--accent); }
 .cv-section li:last-child, .cv-section > p:last-child { margin-bottom: 0; }
 .detail { color: var(--muted); font-size: 0.875rem; }
 

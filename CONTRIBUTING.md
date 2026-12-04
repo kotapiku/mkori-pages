@@ -28,6 +28,10 @@ Open <http://127.0.0.1:4000>. Run `JEKYLL_ENV=production bundle exec jekyll buil
 for a production build in `_site/`. Check the page at a narrow phone width as
 well as a desktop width after changing its layout.
 
+Choose a preset or enter a hex code such as `#369` or `#336699` for either
+the background or the accent in the
+[local color preview](http://127.0.0.1:4000/preview-background.html).
+
 Headings and navigation use the self-hosted IBM Plex Sans variable font; body
 text uses system fonts. Fonts are served locally, with no external font
 requests. The Latin WOFF2 file in `assets/fonts/` comes from

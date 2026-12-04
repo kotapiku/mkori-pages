@@ -1,0 +1,161 @@
+<style>
+  #preview-palette {
+    position: sticky;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    width: max-content;
+    max-width: calc(100% - 1.5rem);
+    max-height: calc(100vh - 1.5rem);
+    overflow: auto;
+    margin: 0.75rem max(0.75rem, env(safe-area-inset-right)) max(0.75rem, env(safe-area-inset-bottom)) auto;
+    padding: 0.65rem 0.85rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    background: white;
+    color: var(--ink);
+    box-shadow: 0 2px 10px #252c341a;
+    font: 0.875rem/1.45 var(--sans);
+  }
+  #preview-palette .choices { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+  #preview-paper.choices { column-gap: 0.85rem; }
+  #preview-paper label { cursor: pointer; }
+  #preview-paper input { margin: 0; accent-color: var(--ink); }
+  #preview-blue button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.45rem;
+    border: 1px solid var(--rule);
+    border-radius: 0.35rem;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    cursor: pointer;
+  }
+  #preview-blue button::before {
+    content: "";
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--swatch);
+  }
+  #preview-blue button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  #preview-palette :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  #preview-picker { width: 2.3rem; height: 1.75rem; padding: 1px; cursor: pointer; }
+  #preview-palette .hex-code {
+    width: 9.5ch;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #8493a2;
+    border-radius: 0.3rem;
+    font: 1rem/1.4 ui-monospace, monospace;
+  }
+  #preview-palette .hex-code[aria-invalid="true"] { border-color: #98382f; }
+  #hex-format { display: none; grid-column: 1 / -1; margin: 0; color: #98382f; }
+  #preview-palette:has([aria-invalid="true"]) #hex-format { display: block; }
+  @media print { #preview-palette { display: none; } }
+</style>
+
+<template id="palette-template">
+  <aside id="preview-palette" aria-label="配色の比較" lang="ja">
+    <span id="paper-label">背景色</span>
+    <div class="choices">
+      <div id="preview-paper" class="choices" role="radiogroup" aria-labelledby="paper-label">
+        <label><input type="radio" name="paper" value="#ffffff" checked> 白</label>
+        <label><input type="radio" name="paper" value="#faf9f6"> クリーム</label>
+      </div>
+      <input id="paper-code" class="hex-code" type="text" aria-label="背景色のカラーコード"
+             aria-describedby="hex-format" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="done">
+    </div>
+    <span id="blue-label">青色</span>
+    <div id="preview-blue" class="choices" role="group" aria-labelledby="blue-label">
+      <button type="button">標準の青</button>
+      <button type="button" value="#193956">濃紺</button>
+      <button type="button" value="#2455bf">コバルト</button>
+      <button type="button" value="#0074ae">明るい青</button>
+    </div>
+    <label for="blue-code">青のコード</label>
+    <div class="choices">
+      <input id="preview-picker" type="color" aria-label="青をカラーピッカーで選ぶ">
+      <input id="blue-code" class="hex-code" type="text" aria-label="青のカラーコード"
+             aria-describedby="hex-format" spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="done">
+    </div>
+    <p id="hex-format"># に続けて3桁か6桁の16進数を入力してください（例：#369、#336699）。</p>
+  </aside>
+</template>
+
+<script type="module">
+  document.body.append(document.getElementById("palette-template").content);
+  const root = document.documentElement;
+  const panel = document.getElementById("preview-palette");
+  const paperPresets = panel.querySelectorAll("#preview-paper input");
+  const presets = panel.querySelectorAll("#preview-blue button");
+  const picker = panel.querySelector("#preview-picker");
+  const defaultBlue = normalizeHex(getComputedStyle(root).getPropertyValue("--accent"));
+
+  function normalizeHex(value) {
+    const code = value.trim().toLowerCase();
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/.test(code)) return null;
+    return code.length === 4 ? code.replace(/[0-9a-f]/g, digit => digit + digit) : code;
+  }
+
+  function bindHexInput(field, applyColor) {
+    function readCode(commit) {
+      const code = field.value.trim();
+      const color = normalizeHex(code);
+      if (!color) {
+        const incomplete = code === "" || /^#[0-9a-f]{0,5}$/i.test(code);
+        field.setAttribute("aria-invalid", String(commit || !incomplete));
+        return;
+      }
+      field.removeAttribute("aria-invalid");
+      if (commit) field.value = color.toUpperCase();
+      applyColor(color);
+    }
+
+    field.addEventListener("input", () => readCode(false));
+    field.addEventListener("change", () => readCode(true));
+    field.addEventListener("blur", () => readCode(true));
+    field.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.isComposing) readCode(true);
+    });
+    return color => {
+      field.value = color;
+      readCode(true);
+    };
+  }
+
+  const setPaper = bindHexInput(panel.querySelector("#paper-code"), color => {
+    root.style.setProperty("--paper", color);
+    document.querySelector('meta[name="theme-color"]').content = color;
+    for (const radio of paperPresets) radio.checked = radio.value === color;
+  });
+
+  const setBlue = bindHexInput(panel.querySelector("#blue-code"), color => {
+    root.style.setProperty("--accent", color);
+    picker.value = color;
+    for (const button of presets) {
+      button.setAttribute("aria-pressed", String(button.value === color));
+    }
+  });
+
+  function usePicker() {
+    setBlue(picker.value);
+  }
+
+  for (const radio of paperPresets) {
+    radio.addEventListener("click", () => setPaper(radio.value));
+  }
+  for (const button of presets) {
+    button.value = button.value || defaultBlue;
+    button.style.setProperty("--swatch", button.value);
+    button.addEventListener("click", () => setBlue(button.value));
+  }
+  picker.addEventListener("input", usePicker);
+  picker.addEventListener("change", usePicker);
+  setPaper(panel.querySelector('input[name="paper"]:checked').value);
+  setBlue(defaultBlue);
+</script>
