@@ -17,14 +17,17 @@ My research is in formal verification and logic in computer science. I use tools
 </div>
 </div>
 
-<section class="publications" aria-labelledby="publications" markdown="1">
+<section id="publications" class="publications" aria-labelledby="papers" markdown="1">
 
-## Publications
+## Papers
 
 <div class="publication-year" markdown="1">
 
 ### 2026
 
+- **Coalgebraic Non-Wellfounded Proofs: Recursiveness and GTC**.<br>
+  Mayuko Kori.<br>
+  Preprint. [[arXiv](https://arxiv.org/abs/2605.15664)]
 - **Adjointness in property directed reachability analysis**.<br>
   Mayuko Kori, Flavio Ascari, Filippo Bonchi, Roberto Bruni, Roberta Gori, and Ichiro Hasuo.<br>
   Formal Methods in System Design (FMSD) 2026. [[DOI](https://doi.org/10.1007/s10703-026-00496-7)]
